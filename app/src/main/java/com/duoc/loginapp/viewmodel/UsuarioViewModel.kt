@@ -177,34 +177,87 @@ class UsuarioViewModel(application: Application) : AndroidViewModel(application)
                     val nombre = firebaseUser.displayName?.takeIf { it.isNotBlank() } ?: "Usuario Google"
                     val correo = obtenerCorreoGoogle(firebaseUser, googleEmail).ifBlank { "sin_correo@gmail.com" }
 
-                    val usuarioDb = usuarioDao.buscarPorCorreo(correo) ?: run {
-                        val nuevo = Usuario(
+                    val existente = usuarioDao.buscarPorCorreo(correo)
+
+                    if (existente != null && existente.contrasena != "GOOGLE_OAUTH") {
+                        _uiState.update {
+                            it.copy(
+                                isLoggedIn = true,
+                                usuarioActual = existente,
+                                usuarioPendienteGoogle = null,
+                                isLoading = false,
+                                errorMessage = null
+                            )
+                        }
+                    } else {
+                        val pendiente = Usuario(
+                            id = existente?.id ?: 0,
                             nombre = nombre,
                             correo = correo,
-                            contrasena = "GOOGLE_OAUTH",
-                            rol = Rol.OPERADOR
+                            contrasena = "",
+                            rol = existente?.rol ?: Rol.OPERADOR
                         )
-                        val id = usuarioDao.insertarUsuario(nuevo).toInt()
-                        nuevo.copy(id = id)
-                    }
-
-                    _uiState.update {
-                        it.copy(
-                            isLoggedIn = true,
-                            usuarioActual = usuarioDb,
-                            isLoading = false,
-                            errorMessage = null
-                        )
+                        _uiState.update {
+                            it.copy(
+                                usuarioPendienteGoogle = pendiente,
+                                isLoading = false,
+                                errorMessage = null
+                            )
+                        }
                     }
                 }
                 .onFailure { error ->
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            errorMessage = error.localizedMessage ?: "Error al registrar con Google"
+                            errorMessage = "Error al registrar cuenta con Google: ${error.localizedMessage ?: "intenta nuevamente"}"
                         )
                     }
                 }
+        }
+    }
+
+    fun confirmarContrasenaGoogle(clave: String, confirmarClave: String) {
+        val pendiente = _uiState.value.usuarioPendienteGoogle ?: return
+
+        when {
+            clave.length < 6 -> {
+                _uiState.update { it.copy(errorMessage = "La contraseña debe tener al menos 6 caracteres") }
+                return
+            }
+            clave != confirmarClave -> {
+                _uiState.update { it.copy(errorMessage = "Las contraseñas no coinciden") }
+                return
+            }
+        }
+
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+
+            val usuarioCompleto = pendiente.copy(contrasena = clave)
+            val idGenerado = usuarioDao.insertarUsuario(usuarioCompleto).toInt()
+            val idFinal = if (pendiente.id != 0) pendiente.id else idGenerado
+
+            _uiState.update {
+                it.copy(
+                    isLoggedIn = true,
+                    usuarioActual = usuarioCompleto.copy(id = idFinal),
+                    usuarioPendienteGoogle = null,
+                    isLoading = false,
+                    errorMessage = null
+                )
+            }
+        }
+    }
+
+    fun cancelarRegistroGoogle() {
+        FirebaseAuth.getInstance().signOut()
+        _uiState.update {
+            it.copy(
+                usuarioPendienteGoogle = null,
+                isLoading = false,
+                errorMessage = null
+            )
         }
     }
 

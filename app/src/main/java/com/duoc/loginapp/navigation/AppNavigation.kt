@@ -5,6 +5,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.duoc.loginapp.ui.screen.CrearContrasenaScreen
 import com.duoc.loginapp.ui.screen.LoginScreen
 import com.duoc.loginapp.ui.screen.MainGuardianScreen
 import com.duoc.loginapp.ui.screen.RegistroScreen
@@ -43,6 +44,13 @@ fun AppNavigation() {
                         popUpTo("main") { inclusive = true }
                     }
                 }
+            )
+        }
+
+        composable("crear_contrasena") {
+            CrearContrasenaScreen(
+                navController = navController,
+                viewModel = usuarioViewModel
             )
         }
     }

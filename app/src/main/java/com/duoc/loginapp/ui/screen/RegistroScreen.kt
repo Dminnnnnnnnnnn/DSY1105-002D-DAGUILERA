@@ -51,6 +51,12 @@ fun RegistroScreen(
         }
     }
 
+    LaunchedEffect(uiState.usuarioPendienteGoogle) {
+        if (uiState.usuarioPendienteGoogle != null) {
+            navController.navigate("crear_contrasena")
+        }
+    }
+
     Surface(modifier = Modifier.fillMaxSize(), color = GuardianPalette.Background) {
         Column(
             modifier = Modifier
