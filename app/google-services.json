@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "930751551943",
+    "project_id": "loginapp-f413c",
+    "storage_bucket": "loginapp-f413c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:930751551943:android:f63d8f0f83bc3a3a9761e2",
+        "android_client_info": {
+          "package_name": "com.duoc.loginapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "930751551943-4s1dell2eulhn23f7vsfli0k40p55ldj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.duoc.loginapp",
+            "certificate_hash": "09767ee281a7fa3f67634d0d940584d45ef1185a"
+          }
+        },
+        {
+          "client_id": "930751551943-7v8l4abdukafsb56efa505i9n57pb6m7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.duoc.loginapp",
+            "certificate_hash": "4a164906b971328781f7500f946c9e6853a8586d"
+          }
+        },
+        {
+          "client_id": "930751551943-p0f84au66a0s9uhssr8us1uhjl40ccoj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAuzvFS1IDxvLIt7JKM0pYc2VZ8QKnuU00"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "930751551943-p0f84au66a0s9uhssr8us1uhjl40ccoj.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
